@@ -1,28 +1,29 @@
 ## Usage
 
-```bash
-$ npm install # or pnpm install or yarn install
+Use Node.js 22.22.1 or newer and npm. In the project directory, run
+
+```sh
+npm ci
+npm run dev
 ```
 
-### Learn more on the [Solid Website](https://solidjs.com) and come chat with us on our [Discord](https://discord.com/invite/solidjs)
+Open the local URL printed by Vite. The default is [http://localhost:5173](http://localhost:5173).
 
-## Available Scripts
+## Available scripts
 
-In the project directory, you can run:
+| Command                             | Purpose                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------- |
+| `npm run check`                     | Check formatting, lint rules, and TypeScript for the app and tooling.  |
+| `npm run fmt:check` / `npm run fmt` | Check formatting or write fixes with Oxfmt.                            |
+| `npm run lint` / `npm run lint:fix` | Check code with Oxlint and the Solid 2 rules or apply available fixes. |
+| `npm run typecheck`                 | Check TypeScript without emitting JavaScript.                          |
+| `npm run build`                     | Run the type check and build the production site in `dist/`.           |
+| `npm run preview`                   | Serve the production build locally after running `npm run build`.      |
 
-### `npm run dev`
+## Git hooks
 
-Runs the app in the development mode.<br>
-Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
-
-### `npm run build`
-
-Builds the app for production to the `dist` folder.<br>
-It correctly bundles Solid in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+`npm ci` runs `prepare` to install the Husky hooks. On commit, lint-staged checks and formats staged files, then commitlint validates the commit message (for example, `fix: correct the post title`). On push, Husky runs `npm run typecheck`.
 
 ## Deployment
 
-Learn more about deploying your application with the [documentations](https://vite.dev/guide/static-deploy.html)
+The production output is a static site. [Vite deployment guide](https://vite.dev/guide/static-deploy.html) · [Solid website](https://solidjs.com) · [Solid Discord](https://discord.com/invite/solidjs)
